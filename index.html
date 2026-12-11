@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hermit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M9.5 4.5v15"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.9-1.8 0-1-.6-1.3-.6-2.2 0-1 .8-1.6 1.7-1.6h1.8a3.8 3.8 0 0 0 3.7-3.8c0-4.2-3.8-7.6-8.5-7.6z"/><circle cx="7.6" cy="11.4" r=".9" fill="currentColor"/><circle cx="10.3" cy="7.6" r=".9" fill="currentColor"/><circle cx="14.7" cy="7.6" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.5 11.2l-8.4 8.4a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.4 3.4 0 0 1 4.9 4.9l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7.5" y="7.5" width="9" height="9" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3l2.2 2.3"/><path d="M19.5 4.5V9H15"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-wmin" viewBox="0 0 24 24"><path d="M6.5 12h11"/></symbol>
+  <symbol id="i-wmax" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+  <symbol id="i-wrestore" viewBox="0 0 24 24"><rect x="6" y="8.5" width="9.5" height="9.5" rx="2.2"/><path d="M9 6h6.8A2.2 2.2 0 0 1 18 8.2V15"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3L12 4z"/><path d="M12 10v4.2M12 17v.01"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3.5 17.5V7.5a2 2 0 0 1 2-2h4l2 2.2h6a2 2 0 0 1 2 2v1"/><path d="M3.5 17.5l2.3-6.2a1.5 1.5 0 0 1 1.4-1h13.1a1 1 0 0 1 .9 1.4l-2.4 6a1.5 1.5 0 0 1-1.4.9H5a1.5 1.5 0 0 1-1.5-1.1z"/></symbol>
+  <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4.5 19.5h4l10-10a2.8 2.8 0 0 0-4-4l-10 10z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l1 12a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4l1-12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M10 13.5h5M13 11.5l2 2-2 2"/></symbol>
+</svg>
+
+<div id="app" data-theme="void" data-side="expanded">
+
+  <aside id="side" aria-label="Sidebar">
+    <div class="side-top">
+      <div class="brand"><span class="brand-mark" id="brandMark"></span><span class="word">Hermit</span></div>
+    </div>
+    <div class="side-scroll" id="sideScroll">
+      <button class="new-chat" id="newChat" type="button" title="New chat (Ctrl+N)"><span class="plus"><svg class="i"><use href="#i-plus"/></svg></span><span class="lbl">New chat</span><span class="kbd">Ctrl N</span></button>
+      <label class="search" title="Search chats"><svg class="i sm"><use href="#i-search"/></svg><input id="filter" placeholder="Search chats" autocomplete="off" spellcheck="false"></label>
+
+      <div class="models">
+        <div class="sec"><span>Models</span><button class="ib sm" id="addModel" type="button" title="Add a model" aria-label="Add a model"><svg class="i sm"><use href="#i-plus"/></svg></button></div>
+        <div id="modelList"></div>
+      </div>
+
+      <div class="chats" id="chatsBox">
+        <div class="sec drop-out" id="chatsHead"><span>Chats</span><span class="ttl" id="ttlNote"></span><button class="ib sm hide" id="sortRecent" type="button" title="Sort chats by most recent" aria-label="Sort chats by most recent"><svg class="i sm"><use href="#i-clock"/></svg></button><button class="ib sm" id="newFolder" type="button" title="New folder" aria-label="New folder"><svg class="i sm"><use href="#i-folder-plus"/></svg></button></div>
+        <div id="chatList"></div>
+      </div>
+    </div>
+    <div class="side-foot">
+      <span class="lock" title="hermit only talks to servers on this computer"><svg class="i sm"><use href="#i-lock"/></svg><span>This PC only</span></span>
+      <button class="ib" id="openLook" type="button" title="Appearance (Ctrl+,)" aria-label="Appearance"><svg class="i"><use href="#i-palette"/></svg></button>
+      <button class="ib" id="openSettings" type="button" title="Settings" aria-label="Settings"><svg class="i"><use href="#i-sliders"/></svg></button>
+    </div>
+    <div class="resizer" id="resizer" title="Drag to resize. Double-click to reset."></div>
+  </aside>
+
+  <main id="main">
+    <header id="bar">
+      <button class="ib" id="toggleSide" type="button" aria-controls="side" aria-label="Toggle sidebar"><svg class="i"><use href="#i-side"/></svg></button>
+      <span class="bar-mark" id="barMark"></span>
+      <div class="crumb" id="crumb"></div>
+      <div class="grow"></div>
+      <button class="cmd-btn" id="cmdBtn" type="button"><svg class="i"><use href="#i-term"/></svg><span id="cmdLbl">Copy start command</span></button>
+      <button class="ib" id="refresh" type="button" title="Check servers now" aria-label="Check servers now"><svg class="i"><use href="#i-refresh"/></svg></button>
+      <div class="wc" id="wc" hidden>
+        <button type="button" id="wMin" title="Minimize" aria-label="Minimize"><svg class="i"><use href="#i-wmin"/></svg></button>
+        <button type="button" id="wMax" title="Maximize" aria-label="Maximize"><svg class="i"><use href="#i-wmax"/></svg></button>
+        <button type="button" id="wClose" class="close" title="Close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+    </header>
+
+    <div id="stage">
+      <div id="hello">
+        <span class="hello-mark" id="helloMark"></span>
+        <h1 id="helloH">hermit</h1>
+        <p id="helloP"></p>
+        <div class="hello-acts" id="helloActs"></div>
+      </div>
+      <div id="scroll"><div id="thread"></div></div>
+      <footer id="dock">
+        <div class="dock-in">
+          <div class="composer" id="composer">
+            <div id="pending" class="pending hide"></div>
+            <textarea id="input" rows="1" placeholder="Message" spellcheck="false" aria-label="Message"></textarea>
+            <div class="c-row">
+              <button class="ib" id="attach" type="button" title="Attach images" aria-label="Attach images"><svg class="i"><use href="#i-clip"/></svg></button>
+              <button class="chip" id="chip" type="button" aria-haspopup="menu" aria-expanded="false"><span class="st" id="chipDot"></span><span id="chipName">No model</span><svg class="i sm"><use href="#i-down"/></svg></button>
+              <button class="send" id="send" type="button" title="Send (Enter)" aria-label="Send" disabled><svg class="i"><use href="#i-up"/></svg></button>
+            </div>
+            <div class="menu hide" id="modelMenu" role="menu"></div>
+          </div>
+          <div class="starters" id="starters">
+            <button type="button">Explain a piece of code</button><button type="button">Summarize a long text</button><button type="button">Draft a polite reply</button><button type="button">Plan my week</button>
+          </div>
+          <p class="fine" id="fine"></p>
+        </div>
+        <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="hide">
+      </footer>
+    </div>
+  </main>
+
+  <aside id="drawer" aria-label="Appearance" aria-hidden="true">
+    <div class="dr-h"><h2>Appearance</h2><button class="ib" id="closeLook" type="button" title="Close (Esc)" aria-label="Close appearance"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dr-body">
+      <div class="field"><div class="lbl2">Theme</div><div class="seg" data-key="theme"><button type="button" data-v="void">Black</button><button type="button" data-v="graphite">Graphite</button><button type="button" data-v="paper">Light</button></div></div>
+      <div class="field"><div class="lbl2"><span id="sizeLbl">Text size</span><output id="sizeOut">15 px</output></div><input type="range" id="size" aria-labelledby="sizeLbl" min="13" max="19" step="0.5"></div>
+      <div class="field"><div class="lbl2">Reply font</div><div class="seg" data-key="reply"><button type="button" data-v="sans" class="f-sans">Atkinson</button><button type="button" data-v="serif" class="f-serif">Literata</button><button type="button" data-v="mono" class="f-mono">Mono</button></div></div>
+      <div class="field"><div class="lbl2">Messages</div><div class="seg" data-key="msg"><button type="button" data-v="clean">Clean</button><button type="button" data-v="bubbles">Bubbles</button><button type="button" data-v="terminal">Terminal</button></div></div>
+      <div class="field"><div class="lbl2">Spacing</div><div class="seg" data-key="density"><button type="button" data-v="compact">Compact</button><button type="button" data-v="cozy">Cozy</button><button type="button" data-v="roomy">Roomy</button></div></div>
+      <div class="field"><div class="lbl2">Chat width</div><div class="seg" data-key="width"><button type="button" data-v="narrow">Narrow</button><button type="button" data-v="medium">Medium</button><button type="button" data-v="wide">Wide</button></div></div>
+      <div class="field"><div class="lbl2">Corners</div><div class="seg" data-key="corners"><button type="button" data-v="sharp">Sharp</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="round">Round</button></div></div>
+      <div class="field"><div class="lbl2">Sidebar collapses to</div><div class="seg" data-key="collapse"><button type="button" data-v="rail">Icons</button><button type="button" data-v="hidden">Nothing</button></div><p class="note">Drag the sidebar's edge to resize it. Ctrl+B collapses it.</p></div>
+      <div class="field"><div class="lbl2">Motion</div><div class="seg" data-key="motion"><button type="button" data-v="full">Full</button><button type="button" data-v="reduced">Reduced</button></div></div>
+    </div>
+    <div class="dr-foot"><span class="note">Changes apply as you pick them.</span><button class="btn" id="resetLook" type="button">Reset</button></div>
+  </aside>
+
+  <div class="ctx hide" id="ctx" role="menu"></div>
+  <div class="toast hide" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="sr" aria-live="polite"></div>
+  <div class="rz-set" id="rz" hidden><i data-edge="n"></i><i data-edge="s"></i><i data-edge="e"></i><i data-edge="w"></i><i data-edge="nw"></i><i data-edge="ne"></i><i data-edge="sw"></i><i data-edge="se"></i></div>
+</div>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <div class="dlg-h"><h2>Settings</h2><button type="button" class="ib" id="sClose" title="Close" aria-label="Close settings"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <label>System prompt
+      <textarea id="sSystem" rows="4" placeholder="Optional. Example: Answer briefly and directly." spellcheck="false"></textarea>
+    </label>
+    <div class="grid3">
+      <label>Temperature <input id="sTemp" type="number" min="0" max="2" step="0.05"></label>
+      <label>Top P <input id="sTopP" type="number" min="0" max="1" step="0.01"></label>
+      <label>Max tokens <input id="sMax" type="number" min="0" step="64" title="0 means no limit"></label>
+    </div>
+    <label>Delete chats automatically
+      <select id="sTtl">
+        <option value="0">Off</option>
+        <option value="1">1 hour after the last message</option>
+        <option value="24">1 day after the last message</option>
+        <option value="168">7 days after the last message</option>
+      </select>
+    </label>
+    <div class="dlg-sec">Your data</div>
+    <div class="btn-row">
+      <button type="button" id="exportBtn" class="btn">Export chats</button>
+      <button type="button" id="importBtn" class="btn">Import chats</button>
+      <button type="button" id="wipeBtn" class="btn danger">Delete all chats</button>
+      <button type="button" id="destroyBtn" class="btn danger">Erase everything and close</button>
+      <input id="importFile" type="file" accept="application/json" class="hide">
+    </div>
+    <p class="note">Chats are stored only on this PC, in your AppData folder under "Local Chat", encrypted with a key that only your Windows account can open. Exported files are not encrypted.</p>
+    <div class="err-line" id="sErr"></div>
+    <div class="actions">
+      <button type="button" id="sCancel" class="btn">Cancel</button>
+      <button type="submit" id="sSave" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="modelDlg">
+  <form method="dialog" id="modelForm">
+    <div class="dlg-h"><h2 id="mTitle">Add model</h2><button type="button" class="ib" id="mClose" title="Close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <label>Name <input id="mName" placeholder="My model" autocomplete="off" spellcheck="false"></label>
+    <div class="grid2">
+      <label>Server <select id="mPreset"></select></label>
+      <label>Address <input id="mUrl" placeholder="http://127.0.0.1:8080/v1" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <label>Model ID
+      <span class="inline"><input id="mModel" list="mModelList" placeholder="As the server lists it" autocomplete="off" spellcheck="false"><button type="button" id="mPick" class="btn">List models</button></span>
+      <datalist id="mModelList"></datalist>
+    </label>
+    <label>Start command
+      <textarea id="mCmd" rows="3" class="mono" placeholder="llama-server -hf user/model-GGUF:Q4_K_M -c 8192 --port 8080" spellcheck="false"></textarea>
+      <span class="help">Type the command you use to start this model. hermit never runs it: the terminal button only copies it so you can paste it into PowerShell.</span>
+    </label>
+    <label>API key, if your server needs one <input id="mKey" type="password" autocomplete="off" spellcheck="false"></label>
+    <div class="err-line" id="mErr"></div>
+    <div class="actions">
+      <button type="button" id="mDelete" class="btn danger hide">Delete model</button>
+      <span class="grow"></span>
+      <button type="button" id="mCancel" class="btn">Cancel</button>
+      <button type="submit" id="mSave" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="mark.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "name": "hermit",
+  "productName": "hermit",
+  "version": "1.0.0",
+  "description": "Private desktop front end for local LLMs",
+  "main": "main.js",
+  "author": "meadux",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "local.hermit.app",
+    "productName": "hermit",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "app.js",
+      "mark.js",
+      "style.css",
+      "icon.png",
+      "fonts/**",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "hermit.exe"
+    },
+    "publish": null,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  }
+}
