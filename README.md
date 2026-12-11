@@ -23,6 +23,7 @@ hermit is a chat window for the models you already run with **llama.cpp, Ollama,
 
 ## Contents
 
+- [Releases](https://github.com/meadux/hermit/releases/latest)
 - [Instructions for beginners](#instructions-for-beginners)
 - [Highlights](#highlights)
 - [Screenshots](#screenshots)
