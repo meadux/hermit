@@ -92,8 +92,8 @@ const DND = 'application/x-hermit-chat';
 
 /* ---------- appearance ---------- */
 const SIDE_MIN = 168, SIDE_MAX = 520, SIDE_SNAP = 120, MAIN_MIN = 380;   // sidebar width limits; below SIDE_SNAP it folds to icons
-const LOOK_DEF = { theme: 'void', size: 15, reply: 'sans', msg: 'clean', density: 'cozy', width: 'medium', corners: 'soft', collapse: 'rail', motion: 'full', side: 'expanded', sideW: 268 };
-const LOOK_OPTS = { theme: ['void', 'graphite', 'paper'], reply: ['sans', 'serif', 'mono'], msg: ['clean', 'bubbles', 'terminal'], density: ['compact', 'cozy', 'roomy'], width: ['narrow', 'medium', 'wide'], corners: ['sharp', 'soft', 'round'], collapse: ['rail', 'hidden'], motion: ['full', 'reduced'], side: ['expanded', 'rail', 'hidden'] };
+const LOOK_DEF = { theme: 'void', size: 15, reply: 'sans', msg: 'clean', density: 'cozy', width: 'medium', corners: 'soft', collapse: 'rail', motion: 'full', think: 'show', side: 'expanded', sideW: 268 };
+const LOOK_OPTS = { theme: ['void', 'graphite', 'paper'], reply: ['sans', 'serif', 'mono'], msg: ['clean', 'bubbles', 'terminal'], density: ['compact', 'cozy', 'roomy'], width: ['narrow', 'medium', 'wide'], corners: ['sharp', 'soft', 'round'], collapse: ['rail', 'hidden'], motion: ['full', 'reduced'], think: ['show', 'hide'], side: ['expanded', 'rail', 'hidden'] };
 function loadLook() {
   const raw = store.get('look', null);
   const l = Object.assign({}, LOOK_DEF);
@@ -848,6 +848,11 @@ function renderHello(m, s, c) {
 }
 
 /* ---------- thread ---------- */
+// With reasoning hidden, a reply that is still thinking shows one of these words instead, changing every few seconds.
+const THINK_WORDS = ['Thinking', 'Processing', 'Considering', 'Working it out', 'Elaborating', 'Weighing options', 'Connecting the dots', 'Mulling it over', 'Reasoning', 'Almost there'];
+const THINK_EVERY = 2600;
+let thinkT0 = 0;
+const thinkWord = () => THINK_WORDS[Math.floor((performance.now() - thinkT0) / THINK_EVERY) % THINK_WORDS.length];
 const scrollDown = () => { const s = $('#scroll'); s.scrollTop = s.scrollHeight; };
 const actBtn = (act, ic, label) => '<button type="button" data-act="' + act + '">' + icon(ic, 'sm') + '<span>' + label + '</span></button>';
 function renderBody(m, streaming) {
@@ -855,8 +860,10 @@ function renderBody(m, streaming) {
   const think = ((m.reasoning || '') + s.think).trim();
   const answer = s.answer.trim();
   let h = '';
-  if (think) {
-    const still = streaming && !answer;
+  const still = streaming && !answer;
+  if (think && still && look.think === 'hide') {
+    h += '<div class="thinking" role="status"><span class="tw">' + thinkWord() + '</span><span class="dots"><i></i><i></i><i></i></span></div>';
+  } else if (think) {
     h += '<details class="think"' + (still ? ' open' : '') + '><summary>' + icon('right', 'sm') + (still ? 'Thinking' : 'Reasoning') + '</summary><div class="think-body">' + md(think) + '</div></details>';
   }
   if (answer) h += md(answer);
@@ -922,6 +929,12 @@ function updateLast() {
   if (stick) scrollDown();
 }
 const schedule = () => { if (!raf) raf = requestAnimationFrame(updateLast); };
+// keeps the thinking word changing even when the model sends nothing for a while
+setInterval(() => {
+  const w = $('#thread .thinking .tw'); if (!w) return;
+  const next = thinkWord();
+  if (w.textContent !== next) { const n = el('span', 'tw', next); w.replaceWith(n); }
+}, 400);
 
 /* ---------- actions ---------- */
 // Use another model in the chat that is open (a new chat if none is).
@@ -1134,7 +1147,7 @@ async function send() {
 }
 function announce(text) { const r = $('#sr'); r.textContent = ''; setTimeout(() => { r.textContent = text; }, 60); }
 async function run(c) {
-  stick = true; stopRequested = false;
+  stick = true; stopRequested = false; thinkT0 = performance.now();
   const who = (activeModel() || {}).name || 'The model';
   setBusy(true); saveChats(); renderChats(); renderThread(); syncChrome();
   $('#thread').setAttribute('aria-busy', 'true'); announce(who + ' is replying.');

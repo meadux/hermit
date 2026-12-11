@@ -485,6 +485,7 @@ Open **Appearance** with the palette button or <kbd>Ctrl</kbd> + <kbd>,</kbd>.
 | Width | Narrow, Medium, Wide |
 | Corners | Sharp, Soft, Round |
 | Folded sidebar | Icons, or nothing |
+| Reasoning | Show it as it's written, or hide it and see a short status like "Thinking..." until the answer starts |
 | Motion | Full or reduced |
 
 ## Privacy and security
