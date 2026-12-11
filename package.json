@@ -1,7 +1,7 @@
 {
   "name": "hermit",
   "productName": "hermit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Private desktop front end for local LLMs",
   "main": "main.js",
   "author": "meadux",

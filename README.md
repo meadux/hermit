@@ -5,7 +5,7 @@
 **A private desktop front end for local LLMs.**<br>
 Talk to the models running on your own PC. Nothing leaves it.
 
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-FFC83D?style=flat-square)
+![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-FFC83D?style=flat-square)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-8FA3FF?style=flat-square)
 ![Electron 45](https://img.shields.io/badge/Electron-45-5EE0A0?style=flat-square)
 ![Localhost only](https://img.shields.io/badge/network-localhost%20only-FF8A2B?style=flat-square)
