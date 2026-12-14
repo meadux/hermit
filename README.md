@@ -458,7 +458,7 @@ hermit draws its own window so its corners can be rounder than Windows allows. I
 
 ### Pinning to the taskbar
 
-Run `hermit.exe` from the folder you want to keep it in, then right-click its taskbar icon and choose **Pin to taskbar**. The pin opens that exe, so if you move it later, pin it again.
+Open hermit, then right-click its taskbar icon and choose **Pin to taskbar**. You can also pin it from the Start menu.
 
 ### Settings
 
@@ -535,7 +535,7 @@ You need [Node.js](https://nodejs.org) (LTS) on Windows.
 ```powershell
 npm install
 npm start        # run it
-npm run dist     # build a portable dist\hermit.exe
+npm run dist     # build the installer, dist\hermit-setup.exe
 ```
 
 <details>

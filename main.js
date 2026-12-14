@@ -20,12 +20,9 @@ if (app.isPackaged && process.argv.some(a => DEBUG_FLAGS.test(a))) app.exit(1);
 const dataOverride = !app.isPackaged && process.argv.includes('--hermit-test') ? process.env.HERMIT_DATA_DIR : '';
 app.setPath('userData', dataOverride && path.basename(dataOverride) === 'Local Chat' ? dataOverride : path.join(app.getPath('appData'), 'Local Chat'));
 
-// Taskbar identity. The portable exe unpacks hermit into a new temporary folder on every run, and the window
-// belongs to that temporary copy. Without these details Windows pins the temporary file, which is gone once
-// hermit closes. A fixed app ID plus a relaunch command makes a pin point at the real exe instead.
+// Taskbar identity: matches the installer's shortcut, so the window, its pin and the Start menu entry are one app.
 const APP_ID = 'local.hermit.app';
-const LAUNCHER = app.isPackaged ? (process.env.PORTABLE_EXECUTABLE_FILE || process.execPath) : '';
-if (process.platform === 'win32' && LAUNCHER) app.setAppUserModelId(APP_ID);
+if (process.platform === 'win32' && app.isPackaged) app.setAppUserModelId(APP_ID);
 
 // One window only: a second copy would find the chat database locked and look empty.
 const gotLock = app.requestSingleInstanceLock();
@@ -321,9 +318,6 @@ function createWindow() {
     }
   });
   win.setMenuBarVisibility(false);
-  if (process.platform === 'win32' && LAUNCHER) {
-    win.setAppDetails({ appId: APP_ID, appIconPath: LAUNCHER, appIconIndex: 0, relaunchCommand: '"' + LAUNCHER + '"', relaunchDisplayName: 'hermit' });
-  }
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (ev) => ev.preventDefault());
   win.webContents.on('will-attach-webview', (ev) => ev.preventDefault());

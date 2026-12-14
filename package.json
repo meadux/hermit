@@ -8,7 +8,7 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable --x64"
+    "dist": "electron-builder --win nsis --x64"
   },
   "devDependencies": {
     "electron": "^45.6.2",
@@ -34,7 +34,7 @@
     "win": {
       "target": [
         {
-          "target": "portable",
+          "target": "nsis",
           "arch": [
             "x64"
           ]
@@ -43,8 +43,12 @@
       "icon": "icon.png",
       "signExecutable": false
     },
-    "portable": {
-      "artifactName": "hermit.exe"
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "hermit-setup.exe",
+      "shortcutName": "hermit",
+      "deleteAppDataOnUninstall": false
     },
     "publish": null,
     "electronFuses": {
